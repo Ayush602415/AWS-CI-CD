@@ -20,6 +20,10 @@ app.get("/api/health", (_req, res) => {
     res.status(200).json({ status: "ok" });
 });
 
+app.get("/hello", (_req, res) => {
+    res.status(200).json({ message: "Hello, World!" });
+});
+
 app.use("/api/nodes", nodeRouter);
 
 app.use((_req, res) => {
