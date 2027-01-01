@@ -1,5 +1,4 @@
 
-# Build -> push to ECR -> deploy to ECS on every push to main
 name: Deploy to ECS
 
 on:
@@ -31,12 +30,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Temporary OIDC debugging step
       - name: Check OIDC Subject
         uses: actions/github-script@v7
         with:
           script: |
-            const core = require('@actions/core');
             const token = await core.getIDToken('sts.amazonaws.com');
             const payload = JSON.parse(
               Buffer.from(token.split('.')[1], 'base64url').toString()
