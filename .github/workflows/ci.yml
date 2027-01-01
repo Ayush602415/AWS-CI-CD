@@ -1,3 +1,4 @@
+
 # Build -> push to ECR -> deploy to ECS on every push to main
 name: Deploy to ECS
 
@@ -20,7 +21,7 @@ env:
   ECS_CLUSTER: cohort-3
   ECS_SERVICE: cohort-3-notes-api_ci_cd-service
   TASK_DEFINITION_FAMILY: cohort-3-notes-api_ci_cd
-  CONTAINER_NAME: Main # Replace with exact ECS container name
+  CONTAINER_NAME: Main
 
 jobs:
   deploy:
@@ -29,6 +30,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      # Temporary OIDC debugging step
+      - name: Check OIDC Subject
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const core = require('@actions/core');
+            const token = await core.getIDToken('sts.amazonaws.com');
+            const payload = JSON.parse(
+              Buffer.from(token.split('.')[1], 'base64url').toString()
+            );
+            core.info(`OIDC Subject: ${payload.sub}`);
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v6
